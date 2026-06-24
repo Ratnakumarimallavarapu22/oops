@@ -1,0 +1,21 @@
+class wordanalyzer:
+    def analyzer(self):
+        try:
+           with open("new,txt","r")as file:
+            content = file.read().lower()
+            words = content.split()
+            frequency = {}
+            for word in words:
+                if word in frequency:
+                    frequency[word] +=1
+                else:
+                    frequency[word] = 1
+            print("word frequencies")
+            for key,value in frequency.items():
+                print(key,":",value)
+            maximum = max(frequency,key=frequency.get)
+            print("most repeated word",maximum)
+        except FileNotFoundError as e:
+          print("file not found",e)
+obj = wordanalyzer()
+obj.analyzer()

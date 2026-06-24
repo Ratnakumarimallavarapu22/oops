@@ -1,0 +1,12 @@
+import csv
+with open("students.csv","w",newline="")as file:
+    writter = csv.writer(file)
+    writter.writerow(["name","age","branch"])
+    writter.writerow(["nandini","20","cse"])
+    writter.writerow(["raghu","23","cse"])
+print("students.csv file successfully created")
+#read csv
+with open("students.csv","r") as file:
+    reader = csv.reader(file)
+    for row in reader:
+        print(row)
